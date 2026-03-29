@@ -1,0 +1,141 @@
+/* 全局重置 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f0e8;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+h1 {
+  font-size: 2rem;
+  color: #3a2a1a;
+  letter-spacing: 0.2em;
+}
+
+/* 状态栏 */
+.status-bar {
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.player-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  color: #3a2a1a;
+  font-weight: 500;
+}
+
+.stone-preview {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  transition: background 0.2s;
+}
+
+.stone-preview.black {
+  background: radial-gradient(circle at 35% 35%, #666, #000);
+}
+
+.stone-preview.white {
+  background: radial-gradient(circle at 35% 35%, #fff, #ccc);
+}
+
+/* 棋盘 */
+.board-wrapper {
+  border-radius: 4px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+#board {
+  display: block;
+}
+
+/* 按钮 */
+.controls {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  padding: 10px 28px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn {
+  background: #8b5e3c;
+  color: #fff;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn-secondary {
+  background: #a08060;
+  color: #fff;
+}
+
+/* 游戏结束遮罩 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.overlay-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px 60px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.overlay-card h2 {
+  font-size: 2rem;
+  color: #3a2a1a;
+  margin-bottom: 8px;
+}
+
+.overlay-card p {
+  color: #666;
+  margin-bottom: 28px;
+}
+
+.overlay.hidden {
+  display: none;
+}
